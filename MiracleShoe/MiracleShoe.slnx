@@ -1,0 +1,6 @@
+﻿<Solution>
+  <Project Path="MiracleShoe.Domain/MiracleShoe.Domain.csproj" />
+  <Project Path="MiracleShoe.DataAccess/MiracleShoe.DataAccess.csproj" />
+  <Project Path="MiracleShoe.Application/MiracleShoe.Application.csproj" />
+  <Project Path="MiracleShoe.Desktop/MiracleShoe.Desktop.csproj" />
+</Solution>

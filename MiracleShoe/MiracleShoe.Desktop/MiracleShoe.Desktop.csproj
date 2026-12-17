@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>Images\Чудо Обувь.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\MiracleShoe.Application\MiracleShoe.Application.csproj" />
+    <ProjectReference Include="..\MiracleShoe.DataAccess\MiracleShoe.DataAccess.csproj" />
+    <ProjectReference Include="..\MiracleShoe.Domain\MiracleShoe.Domain.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="Images\Чудо Обувь.png" />
+    <None Remove="Images\Чудо Обувь.ico" />
+    <Resource Include="Images\Чудо Обувь.png" />
+    <Resource Include="Images\Чудо Обувь.ico" />
+    <None Update="Images\IMG_*.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Images\picture.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>

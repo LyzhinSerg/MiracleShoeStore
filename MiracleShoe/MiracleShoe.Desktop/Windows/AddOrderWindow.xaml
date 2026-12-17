@@ -1,0 +1,87 @@
+<Window x:Class="MiracleShoe.Desktop.Windows.AddOrderWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource BaseWindowStyle}"
+        Title="Чудо Обувь — Создание нового заказа"
+        Height="680" Width="1060" WindowStartupLocation="CenterOwner">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource SecondaryBgBrush}" Padding="12" Margin="0,0,0,12" CornerRadius="4">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="Клиент:" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <ComboBox x:Name="ClientComboBox" Width="320" Padding="6,4" Margin="0,0,24,0"
+                          DisplayMemberPath="FullName"
+                          ToolTip="Выберите клиента, на которого оформляется заказ" />
+                <TextBlock Text="Поиск по наименованию:" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <TextBox x:Name="SearchTextBox" Width="280" Padding="6,4" TextChanged="SearchTextBox_TextChanged"
+                         ToolTip="Введите часть названия модели обуви" />
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="460" />
+            </Grid.ColumnDefinitions>
+
+            <DockPanel Grid.Column="0" Margin="0,0,12,0">
+                <TextBlock DockPanel.Dock="Top" Text="Каталог товаров (нажмите для выбора размера и количества)"
+                           FontWeight="Bold" Margin="0,0,0,6" />
+                <ListBox x:Name="CatalogListBox" HorizontalContentAlignment="Stretch"
+                         SelectionChanged="CatalogListBox_SelectionChanged">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="{Binding BackgroundBrush}" BorderBrush="#CCCCCC" BorderThickness="1"
+                                    Padding="8" Margin="0,0,0,6" Cursor="Hand">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="72" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="105" />
+                                    </Grid.ColumnDefinitions>
+                                    <Image Grid.Column="0" Source="{Binding ResolvedImagePath}" Width="64" Height="50" Stretch="Uniform" />
+                                    <StackPanel Grid.Column="1" Margin="8,0">
+                                        <TextBlock Text="{Binding Header}" FontWeight="Bold" TextWrapping="Wrap" />
+                                        <TextBlock Text="{Binding StockCountText}" FontSize="12" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="2" Text="{Binding PriceText}" FontWeight="Bold"
+                                               HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+
+            <DockPanel Grid.Column="1">
+                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+                    <TextBlock Text="Позиции нового заказа" FontWeight="Bold" VerticalAlignment="Center" DockPanel.Dock="Left" />
+                    <Button Content="Удалить позицию" Padding="10,3" HorizontalAlignment="Right" DockPanel.Dock="Right"
+                            Style="{StaticResource SecondaryButtonStyle}" Click="RemoveItem_Click" />
+                </DockPanel>
+
+                <DataGrid x:Name="NewOrderItemsGrid" AutoGenerateColumns="False" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Модель" Binding="{Binding ProductName}" Width="*" />
+                        <DataGridTextColumn Header="Размер" Binding="{Binding SizeValue}" Width="60" />
+                        <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity}" Width="60" />
+                        <DataGridTextColumn Header="Сумма" Binding="{Binding LineTotal, StringFormat=N2}" Width="90" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </Grid>
+
+        <DockPanel Grid.Row="2">
+            <TextBlock x:Name="TotalText" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" DockPanel.Dock="Left" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Right">
+                <Button Content="Отмена" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,0" Click="CancelButton_Click" />
+                <Button Content="Оформить заказ" Style="{StaticResource AccentButtonStyle}" Click="SaveOrderButton_Click" />
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>

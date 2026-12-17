@@ -1,0 +1,95 @@
+<Window x:Class="MiracleShoe.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource BaseWindowStyle}"
+        Title="Чудо Обувь — Каталог товаров"
+        Height="740" Width="1140" WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource SecondaryBgBrush}" Padding="16,10">
+            <DockPanel LastChildFill="False">
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+                    <Image Source="/Images/Чудо Обувь.png" Height="48" Stretch="Uniform" Margin="0,0,12,0" />
+                    <TextBlock Text="Чудо Обувь — Каталог" FontSize="22" FontWeight="Bold" VerticalAlignment="Center" />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                    <TextBlock x:Name="UserFullNameText" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,16,0" />
+                    <Button x:Name="OrderButton" Content="Корзина (0)" Style="{StaticResource AccentButtonStyle}"
+                            Margin="0,0,8,0" Click="OrderButton_Click" />
+                    <Button x:Name="OrdersManagementButton" Content="Заказы" Style="{StaticResource AccentButtonStyle}"
+                            Margin="0,0,8,0" Click="OrdersManagementButton_Click" Visibility="Collapsed" />
+                    <Button Content="Назад" Style="{StaticResource SecondaryButtonStyle}" Click="BackButton_Click" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Border x:Name="FilterPanel" Grid.Row="1" Background="#F7FCFA" Padding="16,10"
+                BorderBrush="{StaticResource SecondaryBgBrush}" BorderThickness="0,0,0,1">
+            <StackPanel Orientation="Horizontal">
+                <StackPanel Margin="0,0,16,0">
+                    <TextBlock Text="Поиск (наименование и описание)" FontSize="12" />
+                    <TextBox x:Name="SearchTextBox" Width="280" Padding="6,4" TextChanged="Filter_Changed"
+                             ToolTip="Фильтрация в реальном времени по наименованию и описанию модели" />
+                </StackPanel>
+
+                <StackPanel Margin="0,0,16,0">
+                    <TextBlock Text="Категория" FontSize="12" />
+                    <ComboBox x:Name="CategoryComboBox" Width="200" Padding="6,4" SelectionChanged="Filter_Changed"
+                              ToolTip="Выберите категорию или «Все категории» для сброса фильтра" />
+                </StackPanel>
+
+                <StackPanel>
+                    <TextBlock Text="Сортировка по цене" FontSize="12" />
+                    <ComboBox x:Name="SortComboBox" Width="200" Padding="6,4" SelectionChanged="Filter_Changed"
+                              ToolTip="Сортировка сохраняется при изменении поиска и фильтра">
+                        <ComboBoxItem Content="По умолчанию" IsSelected="True" />
+                        <ComboBoxItem Content="По возрастанию цены" />
+                        <ComboBoxItem Content="По убыванию цены" />
+                    </ComboBox>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <ListBox x:Name="ProductsListBox" Grid.Row="2" Margin="16"
+                 HorizontalContentAlignment="Stretch" BorderThickness="0"
+                 SelectionChanged="ProductsListBox_SelectionChanged">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="{Binding BackgroundBrush}" BorderBrush="#CCCCCC" BorderThickness="1"
+                            Padding="12" Margin="0,0,0,10" Cursor="Hand"
+                            ToolTip="Нажмите для просмотра подробных данных и оформления заказа">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="135" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="155" />
+                            </Grid.ColumnDefinitions>
+
+                            <Image Grid.Column="0" Source="{Binding ResolvedImagePath}"
+                                   Width="120" Height="95" Stretch="Uniform" VerticalAlignment="Center" />
+
+                            <StackPanel Grid.Column="1" Margin="14,0">
+                                <TextBlock Text="{Binding Header}" FontSize="16" FontWeight="Bold"
+                                           HorizontalAlignment="Center" TextAlignment="Center"
+                                           TextWrapping="Wrap" Margin="0,0,0,6" />
+                                <TextBlock Text="{Binding Category}" />
+                                <TextBlock Text="{Binding QuantityText}" />
+                                <TextBlock Text="{Binding Composition}" TextWrapping="Wrap" Margin="0,2,0,0" />
+                            </StackPanel>
+
+                            <TextBlock Grid.Column="2" Text="{Binding PriceText}" ToolTip="{Binding PriceToolTip}"
+                                       FontSize="18" FontWeight="Bold"
+                                       HorizontalAlignment="Right" VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </Grid>
+</Window>
